@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivy Avenue - Elegant Faux Flowers</title>
+    <meta name="description" content="Discover Ivy Avenue's curated collection of premium faux flower stems. Timeless elegance in monochrome.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #000000;
+            --soft-black: #1a1a1a;
+            --mid-gray: #666666;
+            --light-gray: #e5e5e5;
+            --pure-white: #ffffff;
+            --off-white: #fafafa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-black);
+            background: var(--pure-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--primary-black);
+            color: var(--pure-white);
+            padding: 14px 40px;
+            border: 1px solid var(--primary-black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .btn-primary:hover {
+            background: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-black);
+            padding: 14px 40px;
+            border: 1px solid var(--primary-black);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-black);
+            color: var(--pure-white);
+        }
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-card:hover .product-image {
+            opacity: 0.85;
+        }
+
+        .product-image {
+            transition: opacity 0.4s ease;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .filter-checkbox:checked + label {
+            background: var(--primary-black);
+            color: var(--pure-white);
+        }
+
+        .star-rating {
+            color: var(--primary-black);
+        }
+
+        .hero-section {
+            height: 90vh;
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%), 
+                        url('https://i.postimg.cc/G2HNz3Z5/Timeless-Elegance.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-black);
+            color: var(--pure-white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 2px;
+            background: var(--light-gray);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-black);
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 70vh;
+            }
+        }
+
+        .loading-spinner {
+            border: 2px solid var(--light-gray);
+            border-top: 2px solid var(--primary-black);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <button class="md:hidden" id="mobileMenuBtn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <img style="width: 10%;height: 10%;" src="https://i.postimg.cc/Kv24h7KT/logo.jpg"alt="logo"
+                              class=""/>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm tracking-wider uppercase">Home</a>
+                    <a href="#shop" class="nav-link text-sm tracking-wider uppercase">Shop</a>
+                    <a href="#about" class="nav-link text-sm tracking-wider uppercase">About</a>
+                    <a href="#contact" class="nav-link text-sm tracking-wider uppercase">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <button id="searchBtn" class="text-lg hover:opacity-70 transition-opacity">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="cartBtn" class="text-lg hover:opacity-70 transition-opacity relative">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </button>
+                    <button id="adminBtn" class="text-lg hover:opacity-70 transition-opacity">
+                        <i class="fas fa-user-shield"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block text-sm tracking-wider uppercase">Home</a>
+                <a href="#shop" class="block text-sm tracking-wider uppercase">Shop</a>
+                <a href="#about" class="block text-sm tracking-wider uppercase">About</a>
+                <a href="#contact" class="block text-sm tracking-wider uppercase">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center text-white">
+        <div class="text-center px-6 fade-in">
+            <h1 class="text-6xl md:text-8xl mb-6 font-light">Timeless Elegance</h1>
+            <p class="text-lg md:text-xl mb-8 font-light tracking-wide max-w-2xl mx-auto">Curated faux flower stems for the discerning eye</p>
+            <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})" class="btn-primary">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="py-24 px-6 bg-off-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl md:text-6xl mb-4">Seasonal Highlights</h2>
+                <p class="text-gray-600 text-lg">Our most coveted arrangements</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in cursor-pointer group">
+                    <div class="relative overflow-hidden mb-4 bg-gray-200" style="padding-bottom: 133%;">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <img 
+                              src="https://i.postimg.cc/D0DhCTbx/MONOCHROME-ROSES.jpg"alt="Monochrome Roses"
+                              class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                    <h3 class="text-2xl mb-2 font-light">Monochrome Roses</h3>
+                    <p class="text-gray-600 mb-4">Classic beauty reimagined</p>
+                    <button class="btn-secondary">View Collection</button>
+                </div>
+
+                <div class="fade-in cursor-pointer group">
+                    <div class="relative overflow-hidden mb-4 bg-gray-200" style="padding-bottom: 133%;">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <img 
+                              src="https://i.postimg.cc/P50LCg3w/MINIMAL-TULIPS.jpg"alt="MINIMAL-TULIPS"
+                              class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                    <h3 class="text-2xl mb-2 font-light">Minimal Tulips</h3>
+                    <p class="text-gray-600 mb-4">Sophisticated simplicity</p>
+                    <button class="btn-secondary">View Collection</button>
+                </div>
+
+                <div class="fade-in cursor-pointer group">
+                    <div class="relative overflow-hidden mb-4 bg-gray-200" style="padding-bottom: 133%;">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <img 
+                              src="https://i.postimg.cc/T12jk8Xx/ETERNAL-PEONIES.jpg"alt="ETERNAL-PEONIES"
+                              class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                    <h3 class="text-2xl mb-2 font-light">Eternal Peonies</h3>
+                    <p class="text-gray-600 mb-4">Lush and timeless</p>
+                    <button class="btn-secondary">View Collection</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl md:text-6xl mb-4">Our Collection</h2>
+                <p class="text-gray-600 text-lg">Each stem, a statement</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="sticky top-24 space-y-8">
+                        <div>
+                            <h3 class="text-xl mb-4 font-light">Filters</h3>
+                            <button id="clearFilters" class="text-sm text-gray-600 hover:text-black transition-colors mb-4">Clear All</button>
+                        </div>
+
+                        <!-- Color Filter -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-wider mb-3 font-medium">Color</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="white" data-filter="color">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">White</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="black" data-filter="color">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Black</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="gray" data-filter="color">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Gray</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Length Filter -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-wider mb-3 font-medium">Length</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="short" data-filter="length">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Short (30-45cm)</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="medium" data-filter="length">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Medium (45-60cm)</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="long" data-filter="length">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Long (60-75cm)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Style Filter -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-wider mb-3 font-medium">Style</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="modern" data-filter="style">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Modern</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="classic" data-filter="style">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Classic</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox hidden" value="romantic" data-filter="style">
+                                    <span class="flex-1 px-4 py-2 border border-gray-300 text-sm transition-all">Romantic</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-wider mb-3 font-medium">Price Range</h4>
+                            <div class="space-y-3">
+                                <input type="range" id="priceRange" min="0" max="100" value="100" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>$0</span>
+                                    <span id="priceValue">$100+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-8">
+                        <p class="text-sm text-gray-600"><span id="productCount">12</span> products</p>
+                        <select id="sortSelect" class="border border-gray-300 px-4 py-2 text-sm">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A-Z</option>
+                        </select>
+                    </div>
+
+                    <div id="productsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Products will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-off-white">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-5xl md:text-6xl mb-8">Our Philosophy</h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                At Ivy Avenue, we believe in the power of restraint. Each stem in our collection is carefully curated to embody timeless elegance through simplicity.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                Our monochrome aesthetic strips away the unnecessary, allowing the inherent beauty of form and structure to speak for itself. These aren't just faux flowers—they're sculptural elements designed to elevate your space.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                Every piece is crafted with meticulous attention to detail, ensuring that what you bring home is nothing short of perfection.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-2xl mx-auto text-center fade-in">
+            <h2 class="text-5xl md:text-6xl mb-8">Get in Touch</h2>
+            <p class="text-lg text-gray-700 mb-12">Questions about our collection? We're here to help.</p>
+            
+            <form class="space-y-6 text-left">
+                <div>
+                    <input type="text" placeholder="Name" class="w-full border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors">
+                </div>
+                <div>
+                    <input type="email" placeholder="Email" class="w-full border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors">
+                </div>
+                <div>
+                    <textarea placeholder="Message" rows="5" class="w-full border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors resize-none"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <img style="width: 22%;height: 50%;" src="https://i.postimg.cc/Kv24h7KT/logo.jpg"alt="logo"class=""/>
+                    <p class="text-gray-400 text-sm">Timeless elegance in every stem</p>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-wider mb-4">Shop</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">All Products</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-wider mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Care Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-wider mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-xl hover:text-gray-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-xl hover:text-gray-400 transition-colors"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="text-xl hover:text-gray-400 transition-colors"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2026 Ivy Avenue. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="bg-white max-w-6xl w-full mx-4 my-8 relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-3xl z-10 hover:opacity-70 transition-opacity">&times;</button>
+            <div id="modalContent" class="grid md:grid-cols-2 gap-0">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="bg-white max-w-2xl w-full mx-4 my-8 relative p-8">
+            <button onclick="closeCartModal()" class="absolute top-6 right-6 text-3xl hover:opacity-70 transition-opacity">&times;</button>
+            <h2 class="text-3xl mb-8" style="font-family: 'Cormorant Garamond', serif;">Shopping Bag</h2>
+            <div id="cartItems" class="space-y-6 mb-8">
+                <!-- Cart items will be inserted here -->
+            </div>
+            <div class="border-t pt-6">
+                <div class="flex justify-between text-xl mb-6">
+                    <span class="font-light">Total</span>
+                    <span id="cartTotal" class="font-medium">$0.00</span>
+                </div>
+                <button onclick="checkout()" class="btn-primary w-full">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard fixed inset-0 bg-white z-50 overflow-y-auto">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-4xl" style="font-family: 'Cormorant Garamond', serif;">Admin Dashboard</h2>
+                <button onclick="closeAdmin()" class="btn-secondary">Close</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="border border-gray-300 p-6">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-600 mb-2">Total Products</h3>
+                    <p class="text-4xl font-light" id="adminTotalProducts">12</p>
+                </div>
+                <div class="border border-gray-300 p-6">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-600 mb-2">Total Orders</h3>
+                    <p class="text-4xl font-light">247</p>
+                </div>
+                <div class="border border-gray-300 p-6">
+                    <h3 class="text-sm uppercase tracking-wider text-gray-600 mb-2">Revenue</h3>
+                    <p class="text-4xl font-light">$12,450</p>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-light">Product Management</h3>
+                    <button onclick="addNewProduct()" class="btn-primary">Add New Product</button>
+                </div>
+
+                <div class="bg-white border border-gray-300">
+                    <div class="grid grid-cols-6 gap-4 p-4 bg-gray-50 border-b border-gray-300 text-sm font-medium uppercase tracking-wider">
+                        <div>Image</div>
+                        <div>Name</div>
+                        <div>Price</div>
+                        <div>Stock</div>
+                        <div>Status</div>
+                        <div>Actions</div>
+                    </div>
+                    <div id="adminProductList" class="divide-y divide-gray-200">
+                        <!-- Products will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Noir Rose Stem",
+                price: 45,
+                color: "black",
+                length: "long",
+                style: "modern",
+                image: "https://i.postimg.cc/nLkGqV66/Noir-Rose-Stem.jpg",
+                description: "An elegant black rose stem that embodies sophistication and drama. Perfect as a statement piece.",
+                stock: 15,
+                rating: 4.8,
+                reviews: 24
+            },
+            {
+                id: 2,
+                name: "Pure White Tulip",
+                price: 38,
+                color: "white",
+                length: "medium",
+                style: "modern",
+                image: "https://i.postimg.cc/qqkRy4dV/Pure-White-Tulip.jpg",
+                description: "Minimalist white tulip with clean lines. Represents purity and modern simplicity.",
+                stock: 22,
+                rating: 4.9,
+                reviews: 31
+            },
+            {
+                id: 3,
+                name: "Shadow Peony",
+                price: 52,
+                color: "gray",
+                length: "medium",
+                style: "romantic",
+                image: "https://i.postimg.cc/BvgRt0N0/Shadow-Peony.jpg",
+                description: "Lush gray peony with remarkable depth and texture. A romantic touch with modern sensibility.",
+                stock: 8,
+                rating: 4.7,
+                reviews: 18
+            },
+            {
+                id: 4,
+                name: "Monochrome Orchid",
+                price: 68,
+                color: "white",
+                length: "long",
+                style: "classic",
+                image: "https://i.postimg.cc/6Q8MRbsj/Monochrome-Orchid.jpg",
+                description: "Exquisite white orchid stem with multiple blooms. The epitome of refined elegance.",
+                stock: 12,
+                rating: 5.0,
+                reviews: 42
+            },
+            {
+                id: 5,
+                name: "Slate Lily",
+                price: 42,
+                color: "gray",
+                length: "long",
+                style: "modern",
+                image: "https://i.postimg.cc/TwphTmD3/Slate-Lily.jpg",
+                description: "Striking gray lily with graceful curves. Modern interpretation of a classic flower.",
+                stock: 19,
+                rating: 4.6,
+                reviews: 27
+            },
+            {
+                id: 6,
+                name: "Obsidian Calla",
+                price: 55,
+                color: "black",
+                length: "medium",
+                style: "modern",
+                image: "https://i.postimg.cc/nh2L7TKQ/Obsidian-Calla.jpg",
+                description: "Bold black calla lily with sculptural form. Makes a powerful design statement.",
+                stock: 10,
+                rating: 4.9,
+                reviews: 35
+            },
+            {
+                id: 7,
+                name: "Pearl Hydrangea",
+                price: 48,
+                color: "white",
+                length: "short",
+                style: "romantic",
+                image: "https://i.postimg.cc/kGsHwVTJ/Pearl-Hydrangea.jpg",
+                description: "Delicate white hydrangea cluster. Soft, romantic, and utterly captivating.",
+                stock: 25,
+                rating: 4.8,
+                reviews: 29
+            },
+            {
+                id: 8,
+                name: "Graphite Dahlia",
+                price: 58,
+                color: "gray",
+                length: "medium",
+                style: "classic",
+                image: "https://i.postimg.cc/BbSY8SJ2/Graphite-Dahlia.jpg",
+                description: "Intricate gray dahlia with layered petals. Classic beauty with contemporary edge.",
+                stock: 14,
+                rating: 4.7,
+                reviews: 22
+            },
+            {
+                id: 9,
+                name: "Ivory Anemone",
+                price: 40,
+                color: "white",
+                length: "short",
+                style: "modern",
+                image: "https://i.postimg.cc/XJ8x6R9J/Ivory-Anemone.jpg",
+                description: "Simple white anemone with dramatic dark center. Minimalist perfection.",
+                stock: 30,
+                rating: 4.9,
+                reviews: 38
+            },
+            {
+                id: 10,
+                name: "Charcoal Ranunculus",
+                price: 46,
+                color: "black",
+                length: "short",
+                style: "romantic",
+                image: "https://i.postimg.cc/QdTbd9cv/Charcoal-Ranunculus.jpg",
+                description: "Rich black ranunculus with layered petals. Romantic depth in monochrome.",
+                stock: 17,
+                rating: 4.8,
+                reviews: 26
+            },
+            {
+                id: 11,
+                name: "Silver Protea",
+                price: 72,
+                color: "gray",
+                length: "long",
+                style: "modern",
+                image: "https://i.postimg.cc/x8Zv0nC5/Silver-Protea.jpg",
+                description: "Exotic silver protea with unique structure. A conversation piece for modern spaces.",
+                stock: 6,
+                rating: 5.0,
+                reviews: 15
+            },
+            {
+                id: 12,
+                name: "Alabaster Gardenia",
+                price: 50,
+                color: "white",
+                length: "medium",
+                style: "classic",
+                image: "https://i.postimg.cc/nhB4J8t0/Alabaster-Gardenia.jpg",
+                description: "Classic white gardenia with timeless appeal. Elegant simplicity at its finest.",
+                stock: 20,
+                rating: 4.9,
+                reviews: 33
+            }
+        ];
+
+        // Cart Management
+        let cart = JSON.parse(localStorage.getItem('ivyAvenueCart')) || [];
+        let activeFilters = {
+            color: [],
+            length: [],
+            style: [],
+            priceMax: 100
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            updateCartCount();
+            initializeFilters();
+            initializeAnimations();
+            initializeAdmin();
+        });
+
+        // Render Products
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card fade-in';
+                card.innerHTML = `
+                    <div class="cursor-pointer" onclick="openProductModal(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" class="product-image w-full mb-4 bg-gray-100">
+                        <h3 class="text-xl mb-2 font-light">${product.name}</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span class="text-sm text-gray-600">(${product.reviews})</span>
+                        </div>
+                        <p class="text-lg font-medium">$${product.price}</p>
+                    </div>
+                    <button onclick="addToCart(${product.id}, event)" class="btn-secondary w-full mt-4">Add to Bag</button>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('productCount').textContent = productsToRender.length;
+            initializeAnimations();
+        }
+
+        // Generate Star Rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star text-xs"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt text-xs"></i>';
+            }
+            return stars;
+        }
+
+        // Filter Products
+        function filterProducts() {
+            let filtered = products.filter(product => {
+                // Color filter
+                if (activeFilters.color.length > 0 && !activeFilters.color.includes(product.color)) {
+                    return false;
+                }
+                
+                // Length filter
+                if (activeFilters.length.length > 0 && !activeFilters.length.includes(product.length)) {
+                    return false;
+                }
+                
+                // Style filter
+                if (activeFilters.style.length > 0 && !activeFilters.style.includes(product.style)) {
+                    return false;
+                }
+                
+                // Price filter
+                if (product.price > activeFilters.priceMax) {
+                    return false;
+                }
+                
+                return true;
+            });
+
+            // Sort products
+            const sortValue = document.getElementById('sortSelect').value;
+            if (sortValue === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortValue === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortValue === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts(filtered);
+        }
+
+        // Initialize Filters
+        function initializeFilters() {
+            // Checkbox filters
+            document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const filterType = e.target.dataset.filter;
+                    const value = e.target.value;
+                    
+                    if (e.target.checked) {
+                        activeFilters[filterType].push(value);
+                        e.target.nextElementSibling.classList.add('bg-black', 'text-white');
+                    } else {
+                        activeFilters[filterType] = activeFilters[filterType].filter(v => v !== value);
+                        e.target.nextElementSibling.classList.remove('bg-black', 'text-white');
+                    }
+                    
+                    filterProducts();
+                });
+            });
+
+            // Price range
+            const priceRange = document.getElementById('priceRange');
+            const priceValue = document.getElementById('priceValue');
+            
+            priceRange.addEventListener('input', (e) => {
+                const value = e.target.value;
+                activeFilters.priceMax = parseInt(value);
+                priceValue.textContent = value === '100' ? '$100+' : `$${value}`;
+                filterProducts();
+            });
+
+            // Sort select
+            document.getElementById('sortSelect').addEventListener('change', filterProducts);
+
+            // Clear filters
+            document.getElementById('clearFilters').addEventListener('click', () => {
+                activeFilters = {
+                    color: [],
+                    length: [],
+                    style: [],
+                    priceMax: 100
+                };
+                
+                document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                    checkbox.nextElementSibling.classList.remove('bg-black', 'text-white');
+                });
+                
+                priceRange.value = 100;
+                priceValue.textContent = '$100+';
+                document.getElementById('sortSelect').value = 'featured';
+                
+                renderProducts(products);
+            });
+        }
+
+        // Open Product Modal
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+            
+            // Get related products (same style, different products)
+            const relatedProducts = products
+                .filter(p => p.style === product.style && p.id !== product.id)
+                .slice(0, 3);
+            
+            content.innerHTML = `
+                <div class="p-8 md:p-12">
+                    <img src="${product.image}" alt="${product.name}" class="w-full bg-gray-100">
+                </div>
+                <div class="p-8 md:p-12 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl mb-4" style="font-family: 'Cormorant Garamond', serif;">${product.name}</h2>
+                        <div class="flex items-center mb-4">
+                            <div class="star-rating mr-3">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span class="text-gray-600">${product.rating} (${product.reviews} reviews)</span>
+                        </div>
+                        <p class="text-3xl font-medium mb-6">$${product.price}</p>
+                        <p class="text-gray-700 mb-6 leading-relaxed">${product.description}</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium w-24">Color:</span>
+                                <span class="capitalize">${product.color}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium w-24">Length:</span>
+                                <span class="capitalize">${product.length}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium w-24">Style:</span>
+                                <span class="capitalize">${product.style}</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="font-medium w-24">In Stock:</span>
+                                <span>${product.stock} available</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="font-medium mb-3">Customer Reviews</h3>
+                            <div class="space-y-4 max-h-64 overflow-y-auto">
+                                <div class="border-l-2 border-gray-300 pl-4">
+                                    <div class="flex items-center mb-2">
+                                        <div class="star-rating mr-2">${generateStars(5)}</div>
+                                        <span class="text-sm text-gray-600">Sarah M.</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700">"Absolutely stunning. The quality exceeded my expectations."</p>
+                                </div>
+                                <div class="border-l-2 border-gray-300 pl-4">
+                                    <div class="flex items-center mb-2">
+                                        <div class="star-rating mr-2">${generateStars(4.5)}</div>
+                                        <span class="text-sm text-gray-600">James T.</span>
+                                    </div>
+                                    <p class="text-sm text-gray-700">"Perfect for my minimalist aesthetic. Highly recommend."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button onclick="addToCart(${product.id}, event)" class="btn-primary w-full mb-4">Add to Bag</button>
+                        
+                        ${relatedProducts.length > 0 ? `
+                            <div class="mt-8 pt-8 border-t">
+                                <h3 class="font-medium mb-4">You May Also Like</h3>
+                                <div class="grid grid-cols-3 gap-4">
+                                    ${relatedProducts.map(p => `
+                                        <div class="cursor-pointer" onclick="openProductModal(${p.id})">
+                                            <img src="${p.image}" alt="${p.name}" class="w-full mb-2 bg-gray-100">
+                                            <p class="text-xs">${p.name}</p>
+                                            <p class="text-xs font-medium">$${p.price}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cart Functions
+        function addToCart(productId, event) {
+            event?.stopPropagation();
+            const product = products.find(p => p.id === productId);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            localStorage.setItem('ivyAvenueCart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show feedback
+            const btn = event?.target;
+            if (btn) {
+                const originalText = btn.textContent;
+                btn.textContent = 'Added!';
+                btn.classList.add('bg-black', 'text-white');
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('bg-black', 'text-white');
+                }, 1000);
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-600 py-8">Your bag is empty</p>';
+                document.getElementById('cartTotal').textContent = '$0.00';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 pb-4 border-b">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover bg-gray-100">
+                        <div class="flex-1">
+                            <h4 class="font-medium mb-1">${item.name}</h4>
+                            <p class="text-sm text-gray-600">$${item.price}</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white transition-colors">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white transition-colors">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-black transition-colors">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    localStorage.setItem('ivyAvenueCart', JSON.stringify(cart));
+                    updateCartCount();
+                    openCart();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('ivyAvenueCart', JSON.stringify(cart));
+            updateCartCount();
+            openCart();
+        }
+
+        function checkout() {
+            alert('Proceeding to secure checkout with Stripe/PayPal integration...\n\nIn production, this would redirect to a secure payment gateway.');
+            // In production, integrate with Stripe or PayPal API
+        }
+
+        // Admin Dashboard
+        function initializeAdmin() {
+            const adminList = document.getElementById('adminProductList');
+            
+            products.forEach(product => {
+                const row = document.createElement('div');
+                row.className = 'grid grid-cols-6 gap-4 p-4 items-center';
+                row.innerHTML = `
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="w-16 h-16 object-cover bg-gray-100">
+                    </div>
+                    <div class="text-sm">${product.name}</div>
+                    <div class="text-sm">$${product.price}</div>
+                    <div class="text-sm">${product.stock}</div>
+                    <div>
+                        <span class="px-2 py-1 text-xs border ${product.stock > 10 ? 'border-green-600 text-green-600' : 'border-red-600 text-red-600'}">
+                            ${product.stock > 10 ? 'In Stock' : 'Low Stock'}
+                        </span>
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="editProduct(${product.id})" class="text-sm hover:underline">Edit</button>
+                        <button onclick="deleteProduct(${product.id})" class="text-sm hover:underline text-red-600">Delete</button>
+                    </div>
+                `;
+                adminList.appendChild(row);
+            });
+        }
+
+        function openAdmin() {
+            document.getElementById('adminDashboard').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function addNewProduct() {
+            alert('Add New Product form would open here.\n\nIn production, this would show a form to input:\n- Product name\n- Price\n- Description\n- Images\n- Categories\n- Stock levels');
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            alert(`Edit Product: ${product.name}\n\nIn production, this would open a form to edit all product details.`);
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                alert('Product deleted (in production, would remove from database)');
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+        document.getElementById('adminBtn').addEventListener('click', openAdmin);
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll Animations
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Search Functionality
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = prompt('Search products:');
+            if (query) {
+                const results = products.filter(p => 
+                    p.name.toLowerCase().includes(query.toLowerCase()) ||
+                    p.description.toLowerCase().includes(query.toLowerCase())
+                );
+                renderProducts(results);
+                document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
